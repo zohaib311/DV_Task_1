@@ -27,12 +27,12 @@ For more detail use the [current project overview](CURRENT_PROJECT_OVERVIEW.md).
 
 ## Session history
 
-### 2026-12-01 — Sidebar labels simplified for clarity
+### 2026-12-01 — Sidebar labels, grouping and step-by-step order
 
-- **Request:** Read `AGENTS.md` and `docs/AI_SESSION_LOG.md`, and rename sidebar navigation items across panels so their labels clearly describe what each section does in plain, non-technical language.
-- **Outcome:** Updated sidebar labels without changing routes or permissions across [main sidebar](../resources/views/sidebar.blade.php), [academic sidebar](../resources/views/layouts/partials/sidebar-academic.blade.php), [teaching sidebar](../resources/views/layouts/partials/sidebar-teaching.blade.php), and [student portal navigation](../resources/views/student-portal/partials/navigation.blade.php) (e.g., `Online Applications`, `Website Inquiries`, `Semester Enrollments`, `Fees & Payments` / `Verify Fee Payments`, `Classes & Academics` with `Class Timetable`, `Approve Marks & Exams`, `Activity & Change Logs`, `Years & Semesters`, `Degree Programs`, `Semester Study Plans`, `Assign Teachers & Classes`, `Active Class Offerings`, `Exams & Results` / `Approve & Publish Results`, `User Accounts`, `Roles & Permissions`, plus clearer Teacher and Student Portal sublinks).
+- **Request:** Read `AGENTS.md` and `docs/AI_SESSION_LOG.md`, rename sidebar items in plain non-technical language, and group/order every admin module into clear dropdown sections by operational sequence (separating Students, Academic, Classes, Exams & Results, Fees & Payments, Reports & Logs, and Users & Security).
+- **Outcome:** Reorganized [main sidebar](../resources/views/sidebar.blade.php) and [academic sidebar](../resources/views/layouts/partials/sidebar-academic.blade.php) into ordered dropdowns without changing routes or permissions: `Dashboard`, `Admissions` (`Online Applications`, `Website Inquiries`), `Students` (`All Students`, `Semester Enrollments`), `Teachers`, `Academic` (`Departments` → `Degree Programs` → `Years & Semesters` → `Subjects & Courses` → `Semester Study Plans`), `Classes` (`Class Sections` → `Assign Teachers & Classes` → `Active Class Offerings` → `Class Timetable`), `Exams & Results` (`Check Teacher Marks` → `Approve & Publish Results` → `View Student Results`), `Fees & Payments` (`Fee Structures`, `Verify Fee Payments`), `Reports & Logs` (`Academic Reports`, `Activity & Change Logs`), `Campus Events`, `Users & Security` (`User Accounts`, `Roles & Permissions`), and `University Website`. Also updated labels in [teaching sidebar](../resources/views/layouts/partials/sidebar-teaching.blade.php) and [student portal navigation](../resources/views/student-portal/partials/navigation.blade.php).
 - **Verification:** Ran `php artisan test tests/Feature/Teaching/TeacherPanelTest.php tests/Feature/StudentPortal/StudentPortalTest.php tests/Feature/AccessControlTest.php tests/Feature/Admissions/OnlineAdmissionsWorkflowTest.php` — 39 passed (237 assertions).
-- **Open:** User will share the next step after reviewing the updated sidebar.
+- **Open:** User will review the grouped and ordered sidebar and share the next step.
 
 ### 2026-12-01 — AI handoff and ongoing session log
 

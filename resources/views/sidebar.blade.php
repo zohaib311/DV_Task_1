@@ -79,25 +79,94 @@
                     </ul>
                 </details>
             </li>
+        @endcan
 
+        @canany(['students.manage', 'enrollments.view'])
             <li class="nav-item">
-                <a href="{{ route('allStudents') }}"
-                    class="sidebar-link nav-link {{ request()->is('student', 'student/*', 'students', 'students/*') ? 'active' : '' }}">
-                    <i class="bi bi-mortarboard me-2 fs-5"></i>
-                    <span>Students</span>
+                <details class="sidebar-group" @if (request()->is('student', 'student/*', 'students', 'students/*', 'enrollment*')) open @endif>
+                    <summary class="sidebar-link">
+                        <i class="bi bi-mortarboard me-2 fs-5"></i>
+                        <span>Students</span>
+                        <i class="bi bi-chevron-down sidebar-group-arrow"></i>
+                    </summary>
+                    <ul class="sidebar-submenu">
+                        @can('students.manage')
+                            <li>
+                                <a href="{{ route('allStudents') }}" @class(['sidebar-sublink', 'active' => request()->is('student', 'student/*', 'students', 'students/*')])>
+                                    <i class="bi bi-people-fill" aria-hidden="true"></i>
+                                    <span>All Students</span>
+                                </a>
+                            </li>
+                        @endcan
+                        @can('enrollments.view')
+                            <li>
+                                <a href="{{ route('allEnrollments') }}" @class(['sidebar-sublink', 'active' => request()->is('enrollment*')])>
+                                    <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
+                                    <span>Semester Enrollments</span>
+                                </a>
+                            </li>
+                        @endcan
+                    </ul>
+                </details>
+            </li>
+        @endcanany
+
+        @can('teachers.manage')
+            <li class="nav-item">
+                <a href="{{ route('allTeachers') }}"
+                    class="sidebar-link nav-link {{ request()->is('teacher*') ? 'active' : '' }}">
+                    <i class="bi bi-person-badge me-2 fs-5"></i>
+                    <span>Teachers</span>
                 </a>
             </li>
         @endcan
 
-        @can('enrollments.view')
+        @include('layouts.partials.sidebar-academic')
+
+        @canany(['assessments.review', 'results.view-all'])
             <li class="nav-item">
-                <a href="{{ route('allEnrollments') }}"
-                    class="sidebar-link nav-link {{ request()->is('enrollment*') ? 'active' : '' }}">
-                    <i class="bi bi-journal-bookmark me-2 fs-5"></i>
-                    <span>Semester Enrollments</span>
-                </a>
+                <details class="sidebar-group" @if (request()->is('result*') || request()->routeIs('academic.assessment-reviews.*')) open @endif>
+                    <summary class="sidebar-link">
+                        <i class="bi bi-window-stack me-2 fs-5"></i>
+                        <span>Exams &amp; Results</span>
+                        <i class="bi bi-chevron-down sidebar-group-arrow"></i>
+                    </summary>
+                    <ul class="sidebar-submenu">
+                        @can('assessments.review')
+                            <li>
+                                <a href="{{ route('academic.assessment-reviews.index') }}" @class([
+                                    'sidebar-sublink',
+                                    'active' => request()->routeIs('academic.assessment-reviews.*'),
+                                ])>
+                                    <i class="bi bi-clipboard2-check" aria-hidden="true"></i>
+                                    <span>Check Teacher Marks</span>
+                                </a>
+                            </li>
+                        @endcan
+                        @can('results.view-all')
+                            <li>
+                                <a href="{{ route('results.moderation.index') }}" @class([
+                                    'sidebar-sublink',
+                                    'active' => request()->routeIs('results.moderation.*'),
+                                ])>
+                                    <i class="bi bi-award" aria-hidden="true"></i>
+                                    <span>Approve &amp; Publish Results</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ route('allResults') }}" @class([
+                                    'sidebar-sublink',
+                                    'active' => request()->routeIs('allResults'),
+                                ])>
+                                    <i class="bi bi-table" aria-hidden="true"></i>
+                                    <span>View Student Results</span>
+                                </a>
+                            </li>
+                        @endcan
+                    </ul>
+                </details>
             </li>
-        @endcan
+        @endcanany
 
         @canany(['fees.manage', 'fees.review'])
             <li class="nav-item">
@@ -129,27 +198,35 @@
             </li>
         @endcanany
 
-        @can('teachers.manage')
+        @canany(['reports.view', 'audit.view'])
             <li class="nav-item">
-                <a href="{{ route('allTeachers') }}"
-                    class="sidebar-link nav-link {{ request()->is('teacher*') ? 'active' : '' }}">
-                    <i class="bi bi-person-badge me-2 fs-5"></i>
-                    <span>Teachers</span>
-                </a>
+                <details class="sidebar-group" @if (request()->routeIs('academic.reports.*', 'academic.audits.*')) open @endif>
+                    <summary class="sidebar-link">
+                        <i class="bi bi-file-earmark-bar-graph me-2 fs-5"></i>
+                        <span>Reports &amp; Logs</span>
+                        <i class="bi bi-chevron-down sidebar-group-arrow"></i>
+                    </summary>
+                    <ul class="sidebar-submenu">
+                        @can('reports.view')
+                            <li>
+                                <a href="{{ route('academic.reports.index') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('academic.reports.*')])>
+                                    <i class="bi bi-graph-up" aria-hidden="true"></i>
+                                    <span>Academic Reports</span>
+                                </a>
+                            </li>
+                        @endcan
+                        @can('audit.view')
+                            <li>
+                                <a href="{{ route('academic.audits.index') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('academic.audits.*')])>
+                                    <i class="bi bi-shield-check" aria-hidden="true"></i>
+                                    <span>Activity &amp; Change Logs</span>
+                                </a>
+                            </li>
+                        @endcan
+                    </ul>
+                </details>
             </li>
-        @endcan
-
-        @can('courses.manage')
-            <li class="nav-item">
-                <a href="{{ route('allCourses') }}"
-                    class="sidebar-link nav-link {{ request()->is('course*') ? 'active' : '' }}">
-                    <i class="bi bi-book me-2 fs-5"></i>
-                    <span>Courses</span>
-                </a>
-            </li>
-        @endcan
-
-        @include('layouts.partials.sidebar-academic')
+        @endcanany
 
         @can('events.manage')
             <li class="nav-item">
@@ -161,77 +238,35 @@
             </li>
         @endcan
 
-        @can('departments.manage')
+        @canany(['users.manage', 'roles.view'])
             <li class="nav-item">
-                <a href="{{ route('allDepartments') }}"
-                    class="sidebar-link nav-link {{ request()->is('department*') ? 'active' : '' }}">
-                    <i class="bi bi-building me-2 fs-5"></i>
-                    <span>Departments</span>
-                </a>
-            </li>
-        @endcan
-
-        @can('sections.manage')
-            <li class="nav-item">
-                <a href="{{ route('allSections') }}"
-                    class="sidebar-link nav-link {{ request()->is('section*') ? 'active' : '' }}">
-                    <i class="bi-bar-chart-steps me-2 fs-5"></i>
-                    <span>Class Sections</span>
-                </a>
-            </li>
-        @endcan
-
-        @can('results.view-all')
-            <li class="nav-item">
-                <details class="sidebar-group" @if (request()->is('result*')) open @endif>
+                <details class="sidebar-group" @if (request()->is('users*', 'access-control*')) open @endif>
                     <summary class="sidebar-link">
-                        <i class="bi bi-window-stack me-2 fs-5"></i>
-                        <span>Exams &amp; Results</span>
+                        <i class="bi bi-shield-lock me-2 fs-5"></i>
+                        <span>Users &amp; Security</span>
                         <i class="bi bi-chevron-down sidebar-group-arrow"></i>
                     </summary>
                     <ul class="sidebar-submenu">
-                        <li>
-                            <a href="{{ route('allResults') }}" @class([
-                                'sidebar-sublink',
-                                'active' => request()->routeIs('allResults'),
-                            ])>
-                                <i class="bi bi-table" aria-hidden="true"></i>
-                                <span>View Student Results</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('results.moderation.index') }}" @class([
-                                'sidebar-sublink',
-                                'active' => request()->routeIs('results.moderation.*'),
-                            ])>
-                                <i class="bi bi-award" aria-hidden="true"></i>
-                                <span>Approve &amp; Publish Results</span>
-                            </a>
-                        </li>
+                        @can('users.manage')
+                            <li>
+                                <a href="{{ route('allUsers') }}" @class(['sidebar-sublink', 'active' => request()->is('users*')])>
+                                    <i class="bi bi-people" aria-hidden="true"></i>
+                                    <span>User Accounts</span>
+                                </a>
+                            </li>
+                        @endcan
+                        @can('roles.view')
+                            <li>
+                                <a href="{{ route('access.index') }}" @class(['sidebar-sublink', 'active' => request()->is('access-control*')])>
+                                    <i class="bi bi-key" aria-hidden="true"></i>
+                                    <span>Roles &amp; Permissions</span>
+                                </a>
+                            </li>
+                        @endcan
                     </ul>
                 </details>
             </li>
-        @endcan
-
-        @can('users.manage')
-            <li class="nav-item">
-                <a href="{{ route('allUsers') }}"
-                    class="sidebar-link nav-link {{ request()->is('users*') ? 'active' : '' }}">
-                    <i class="bi bi-people me-2 fs-5"></i>
-                    <span>User Accounts</span>
-                </a>
-            </li>
-        @endcan
-
-        @can('roles.view')
-            <li class="nav-item">
-                <a href="{{ route('access.index') }}"
-                    class="sidebar-link nav-link {{ request()->is('access-control*') ? 'active' : '' }}">
-                    <i class="bi bi-shield-lock me-2 fs-5"></i>
-                    <span>Roles &amp; Permissions</span>
-                </a>
-            </li>
-        @endcan
+        @endcanany
 
         <li class="nav-item pt-2 border-top">
             <a href="{{ url('/') }}" target="_blank" class="sidebar-link nav-link">
