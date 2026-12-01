@@ -2,7 +2,7 @@
     <li>
         <a href="{{ route('student.dashboard') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('student.dashboard')])>
             <i class="bi bi-speedometer2" aria-hidden="true"></i>
-            <span>My Dashboard &amp; Profile</span>
+            <span>My Profile &amp; Overview</span>
         </a>
     </li>
 @endcan
@@ -10,7 +10,7 @@
     <li>
         <a href="{{ route('student.courses') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('student.courses')])>
             <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
-            <span>My Courses</span>
+            <span>My Enrolled Courses</span>
         </a>
     </li>
     <li>
@@ -24,7 +24,7 @@
     <li>
         <a href="{{ route('student.registration.index') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('student.registration.*')])>
             <i class="bi bi-pencil-square" aria-hidden="true"></i>
-            <span>Course Registration</span>
+            <span>Register Courses</span>
         </a>
     </li>
 @endcan
@@ -32,7 +32,7 @@
     <li>
         <a href="{{ route('student.leaves.index') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('student.leaves.*')])>
             <i class="bi bi-calendar2-plus" aria-hidden="true"></i>
-            <span>Leave Requests</span>
+            <span>Apply for Leave</span>
         </a>
     </li>
 @endcan
@@ -48,7 +48,7 @@
     <li>
         <a href="{{ route('student.assessments.index') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('student.assessments.*') || request()->routeIs('student.assessment-submissions.*')])>
             <i class="bi bi-clipboard2-check" aria-hidden="true"></i>
-            <span>Assessments &amp; Marks</span>
+            <span>Assignments &amp; Marks</span>
         </a>
     </li>
 @endcan
@@ -56,13 +56,13 @@
     <li>
         <a href="{{ route('student.results.index') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('student.results.*')])>
             <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
-            <span>Results &amp; History</span>
+            <span>Results &amp; GPA History</span>
         </a>
     </li>
     <li>
         <a href="{{ route('student.transcript') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('student.transcript')])>
             <i class="bi bi-file-earmark-medical" aria-hidden="true"></i>
-            <span>My Transcript</span>
+            <span>Official Transcript</span>
         </a>
     </li>
 @endcan
@@ -70,7 +70,7 @@
     <li>
         <a href="{{ route('student.fees.index') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('student.fees.*')])>
             <i class="bi bi-wallet2" aria-hidden="true"></i>
-            <span>Fees &amp; Payments</span>
+            <span>Fee Challan &amp; Payments</span>
         </a>
     </li>
 @endcan
@@ -78,7 +78,7 @@
     <li>
         <a href="{{ route('student.admit-card.index') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('student.admit-card.*')])>
             <i class="bi bi-card-checklist" aria-hidden="true"></i>
-            <span>Admit Card</span>
+            <span>Exam Admit Card</span>
         </a>
     </li>
 @endcan

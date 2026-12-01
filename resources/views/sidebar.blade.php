@@ -64,7 +64,7 @@
                         <li>
                             <a href="{{ route('admissions.admin.index') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('admissions.admin.index')])>
                                 <i class="bi bi-card-checklist" aria-hidden="true"></i>
-                                <span>Applications</span>
+                                <span>Online Applications</span>
                                 @if($pendingAdmissionsCount > 0)
                                     <span class="badge rounded-pill bg-danger ms-auto" style="font-size: 0.68rem;">{{ $pendingAdmissionsCount }}</span>
                                 @endif
@@ -73,7 +73,7 @@
                         <li>
                             <a href="{{ route('admissions.admin.inquiries') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('admissions.admin.inquiries')])>
                                 <i class="bi bi-chat-left-dots" aria-hidden="true"></i>
-                                <span>Inquiries</span>
+                                <span>Website Inquiries</span>
                             </a>
                         </li>
                     </ul>
@@ -94,7 +94,7 @@
                 <a href="{{ route('allEnrollments') }}"
                     class="sidebar-link nav-link {{ request()->is('enrollment*') ? 'active' : '' }}">
                     <i class="bi bi-journal-bookmark me-2 fs-5"></i>
-                    <span>Enrollments</span>
+                    <span>Semester Enrollments</span>
                 </a>
             </li>
         @endcan
@@ -104,7 +104,7 @@
                 <details class="sidebar-group" @if(request()->is('fees*')) open @endif>
                     <summary class="sidebar-link">
                         <i class="bi bi-wallet2 me-2 fs-5"></i>
-                        <span>Fees</span>
+                        <span>Fees &amp; Payments</span>
                         <i class="bi bi-chevron-down sidebar-group-arrow"></i>
                     </summary>
                     <ul class="sidebar-submenu">
@@ -120,7 +120,7 @@
                             <li>
                                 <a href="{{ route('fees.payments.index') }}" @class(['sidebar-sublink', 'active' => request()->routeIs('fees.payments.*')])>
                                     <i class="bi bi-receipt-cutoff" aria-hidden="true"></i>
-                                    <span>Payment Review</span>
+                                    <span>Verify Fee Payments</span>
                                 </a>
                             </li>
                         @endcan
@@ -156,7 +156,7 @@
                 <a href="{{ route('allEvents') }}"
                     class="sidebar-link nav-link {{ request()->is('event*') ? 'active' : '' }}">
                     <i class="bi bi-calendar-event me-2 fs-5"></i>
-                    <span>Events</span>
+                    <span>Campus Events</span>
                 </a>
             </li>
         @endcan
@@ -176,7 +176,7 @@
                 <a href="{{ route('allSections') }}"
                     class="sidebar-link nav-link {{ request()->is('section*') ? 'active' : '' }}">
                     <i class="bi-bar-chart-steps me-2 fs-5"></i>
-                    <span>Sections</span>
+                    <span>Class Sections</span>
                 </a>
             </li>
         @endcan
@@ -186,7 +186,7 @@
                 <details class="sidebar-group" @if (request()->is('result*')) open @endif>
                     <summary class="sidebar-link">
                         <i class="bi bi-window-stack me-2 fs-5"></i>
-                        <span>Results</span>
+                        <span>Exams &amp; Results</span>
                         <i class="bi bi-chevron-down sidebar-group-arrow"></i>
                     </summary>
                     <ul class="sidebar-submenu">
@@ -196,7 +196,7 @@
                                 'active' => request()->routeIs('allResults'),
                             ])>
                                 <i class="bi bi-table" aria-hidden="true"></i>
-                                <span>Student Results</span>
+                                <span>View Student Results</span>
                             </a>
                         </li>
                         <li>
@@ -205,7 +205,7 @@
                                 'active' => request()->routeIs('results.moderation.*'),
                             ])>
                                 <i class="bi bi-award" aria-hidden="true"></i>
-                                <span>Moderation &amp; Publication</span>
+                                <span>Approve &amp; Publish Results</span>
                             </a>
                         </li>
                     </ul>
@@ -218,7 +218,7 @@
                 <a href="{{ route('allUsers') }}"
                     class="sidebar-link nav-link {{ request()->is('users*') ? 'active' : '' }}">
                     <i class="bi bi-people me-2 fs-5"></i>
-                    <span>Users</span>
+                    <span>User Accounts</span>
                 </a>
             </li>
         @endcan
@@ -228,7 +228,7 @@
                 <a href="{{ route('access.index') }}"
                     class="sidebar-link nav-link {{ request()->is('access-control*') ? 'active' : '' }}">
                     <i class="bi bi-shield-lock me-2 fs-5"></i>
-                    <span>Access Control</span>
+                    <span>Roles &amp; Permissions</span>
                 </a>
             </li>
         @endcan

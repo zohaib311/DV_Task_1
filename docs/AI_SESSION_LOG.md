@@ -27,6 +27,13 @@ For more detail use the [current project overview](CURRENT_PROJECT_OVERVIEW.md).
 
 ## Session history
 
+### 2026-12-01 — Sidebar labels simplified for clarity
+
+- **Request:** Read `AGENTS.md` and `docs/AI_SESSION_LOG.md`, and rename sidebar navigation items across panels so their labels clearly describe what each section does in plain, non-technical language.
+- **Outcome:** Updated sidebar labels without changing routes or permissions across [main sidebar](../resources/views/sidebar.blade.php), [academic sidebar](../resources/views/layouts/partials/sidebar-academic.blade.php), [teaching sidebar](../resources/views/layouts/partials/sidebar-teaching.blade.php), and [student portal navigation](../resources/views/student-portal/partials/navigation.blade.php) (e.g., `Online Applications`, `Website Inquiries`, `Semester Enrollments`, `Fees & Payments` / `Verify Fee Payments`, `Classes & Academics` with `Class Timetable`, `Approve Marks & Exams`, `Activity & Change Logs`, `Years & Semesters`, `Degree Programs`, `Semester Study Plans`, `Assign Teachers & Classes`, `Active Class Offerings`, `Exams & Results` / `Approve & Publish Results`, `User Accounts`, `Roles & Permissions`, plus clearer Teacher and Student Portal sublinks).
+- **Verification:** Ran `php artisan test tests/Feature/Teaching/TeacherPanelTest.php tests/Feature/StudentPortal/StudentPortalTest.php tests/Feature/AccessControlTest.php tests/Feature/Admissions/OnlineAdmissionsWorkflowTest.php` — 39 passed (237 assertions).
+- **Open:** User will share the next step after reviewing the updated sidebar.
+
 ### 2026-12-01 — AI handoff and ongoing session log
 
 - **Request:** Create one repository file for session summaries, backfill recent AI work and make the handoff usable when changing models.
