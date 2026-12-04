@@ -3,7 +3,6 @@
 @section('heading', 'Academic reports')
 @section('description', 'Operational summaries based on saved enrollment, attendance, and published result records.')
 @section('header-actions')<button class="btn academic-header-btn" onclick="window.print()"><i class="bi bi-printer"></i> Print report</button>@endsection
-@section('workspace-navigation')<nav class="academic-tabs"><a class="active" href="{{ route('academic.reports.index') }}">Reports</a>@can('audit.view')<a href="{{ route('academic.audits.index') }}">Audit viewer</a>@endcan</nav>@endsection
 @section('academic-content')
     <form method="GET" class="row g-3 mb-4 no-print"><div class="col-md-5"><label class="form-label" for="term">Academic term</label><select id="term" name="term" class="form-select"><option value="">All terms</option>@foreach($terms as $term)<option value="{{ $term->id }}" @selected(request('term') == $term->id)>{{ $term->name }}</option>@endforeach</select></div><div class="col-md-4"><label class="form-label" for="minimum_attendance">Attendance shortage threshold (%)</label><input id="minimum_attendance" name="minimum_attendance" class="form-control" type="number" min="0" max="100" step="0.01" value="{{ $threshold }}"></div><div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary">Refresh report</button></div></form>
     <p class="text-muted">Term: {{ $terms->firstWhere('id', request('term'))?->name ?? 'All terms' }} · Attendance threshold: {{ $threshold }}%</p>

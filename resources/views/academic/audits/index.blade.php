@@ -4,15 +4,6 @@
 @section('heading', 'Academic audit viewer')
 @section('description', 'Read-only evidence for attendance, assessment, and semester-result changes.')
 
-@section('workspace-navigation')
-    <nav class="academic-tabs">
-        @can('reports.view')
-            <a href="{{ route('academic.reports.index') }}">Reports</a>
-        @endcan
-        <a class="active" href="{{ route('academic.audits.index') }}">Audit viewer</a>
-    </nav>
-@endsection
-
 @section('academic-content')
     <form method="GET" class="row g-3 mb-4 audit-filter">
         <div class="col-md-4">
